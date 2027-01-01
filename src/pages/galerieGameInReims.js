@@ -8,6 +8,7 @@ import IconButton from "@mui/material/IconButton";
 import BurgerMenu from "@/components/burgermenu";
 import styles from "./galerie.module.css";
 import "@/styles/globals.css";
+import { getImageDimensions } from "@/lib/imageDimensions";
 import { FaEye } from "react-icons/fa";
 
 const getItemHeight = (index) => 250 + ((index * 97) % 151);
@@ -15,7 +16,12 @@ const getItemHeight = (index) => 250 + ((index * 97) % 151);
 const IMAGE_SIZES =
   "(max-width: 480px) 100vw, (max-width: 768px) calc((100vw - 8px) / 2), calc((100vw - 16px) / 3)";
 
-export default function EnhancedImageGallery() {
+export async function getStaticProps() {
+  const images = getImagesFromGIR24().map((item) => item.img);
+  return { props: { dimensions: await getImageDimensions(images) } };
+}
+
+export default function EnhancedImageGallery({ dimensions = {} }) {
   const [numCols, setNumCols] = useState(3);
 
   useEffect(() => {
@@ -49,7 +55,7 @@ export default function EnhancedImageGallery() {
                 onClick={() => window.open(item.img, "_blank")}
                 src={`${item.img}`}
                 alt={item.title || "Image sans titre"}
-                width={248}
+                width={dimensions[item.img]?.width ?? 248}
                 sizes={IMAGE_SIZES}
                 priority={index < 4}
                 style={{
@@ -58,7 +64,7 @@ export default function EnhancedImageGallery() {
                   height: "100%",
                   borderRadius: "10px",
                 }}
-                height={getItemHeight(index)}
+                height={dimensions[item.img]?.height ?? getItemHeight(index)}
               />
               <ImageListItemBar
                 onClick={() => window.open(item.img, "_blank")}
