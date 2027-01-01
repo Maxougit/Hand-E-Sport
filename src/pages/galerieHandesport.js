@@ -11,8 +11,9 @@ import "@/styles/globals.css";
 import { FaEye } from "react-icons/fa";
 
 const getItemHeight = (index) => 250 + ((index * 97) % 151);
-// Doit suivre les colonnes de la galerie : 1 (<= 480px), 2 (<= 768px), 3.
-const IMAGE_SIZES = "(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw";
+// Doit suivre les colonnes de la galerie : 1 (<= 480px), 2 (<= 768px), 3, séparées de 8px.
+const IMAGE_SIZES =
+  "(max-width: 480px) 100vw, (max-width: 768px) calc((100vw - 8px) / 2), calc((100vw - 16px) / 3)";
 
 export default function EnhancedImageGallery() {
   const [numCols, setNumCols] = useState(3);
