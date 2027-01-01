@@ -11,6 +11,8 @@ import "@/styles/globals.css";
 import { FaEye } from "react-icons/fa";
 
 const getItemHeight = (index) => 250 + ((index * 97) % 151);
+// Doit suivre les colonnes de la galerie : 1 (<= 480px), 2 (<= 768px), 3.
+const IMAGE_SIZES = "(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw";
 
 export default function EnhancedImageGallery() {
   const [numCols, setNumCols] = useState(3);
@@ -34,7 +36,7 @@ export default function EnhancedImageGallery() {
       <Box sx={{ width: "100%", overflowY: "scroll" }}>
         <BurgerMenu />
         <h1 style={{ fontSize: "2rem" }}>Handesport 2025</h1>
-        {Object.entries(galleryData).map(([category, items]) => (
+        {Object.entries(galleryData).map(([category, items], categoryIndex) => (
           <div key={category}>
             {category === "Autres" ? (
               <p>&nbsp;</p>
@@ -56,7 +58,8 @@ export default function EnhancedImageGallery() {
                       height: "100%",
                       borderRadius: "10px",
                     }}
-                    priority
+                    sizes={IMAGE_SIZES}
+                    priority={categoryIndex === 0 && index < 4}
                   />
                   <ImageListItemBar
                     onClick={() => window.open(item.img, "_blank")}

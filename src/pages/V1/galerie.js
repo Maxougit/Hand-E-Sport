@@ -10,6 +10,9 @@ import BurgerMenu from "@/components/V1/burgermenu";
 import styles from "./galerie.module.css";
 import "@/styles/globals.css";
 
+// Doit suivre les colonnes de la galerie : 1 (<= 480px), 2 (<= 768px), 3.
+const IMAGE_SIZES = "(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw";
+
 export default function EnhancedImageGallery() {
   const [numCols, setNumCols] = useState(3);
 
@@ -42,7 +45,8 @@ export default function EnhancedImageGallery() {
                 src={`${item.img}`}
                 alt={item.title}
                 width={248}
-                priority
+                sizes={IMAGE_SIZES}
+                priority={index < 4}
                 style={{
                   layout: "contain",
                   width: "100%",
