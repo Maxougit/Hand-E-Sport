@@ -1,2 +1,22 @@
 /.next
 /node_modules
+
+# Dépôt Git et CI
+.git
+.github
+
+# Variables d'environnement
+**/.env*
+
+# Fichiers d'éditeur et de poste
+**/.vscode
+**/.idea
+**/.claude
+**/*.swp
+**/.DS_Store
+*.code-workspace
+
+# Journaux npm
+**/npm-debug.log*
+
+README.md
