@@ -1,5 +1,5 @@
 import Image from "next/image";
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Box from "@mui/material/Box";
 import ImageList from "@mui/material/ImageList";
 import ImageListItem from "@mui/material/ImageListItem";
@@ -9,12 +9,15 @@ import BurgerMenu from "@/components/burgermenu";
 import styles from "./galerie.module.css";
 import "@/styles/globals.css";
 import { getImageDimensions } from "@/lib/imageDimensions";
+import { galleryColumns } from "@/lib/galleryColumns";
 import { FaEye } from "react-icons/fa";
 
 const getItemHeight = (index) => 250 + ((index * 97) % 151);
 // Doit suivre les colonnes de la galerie : 1 (<= 480px), 2 (<= 768px), 3, séparées de 8px.
+// 50vw sur mobile, pour une image en pleine largeur : les écrans y sont en densité 2 ou 3,
+// et la pleine densité ferait télécharger des images de 1200px, deux fois plus lourdes.
 const IMAGE_SIZES =
-  "(max-width: 480px) 100vw, (max-width: 768px) calc((100vw - 8px) / 2), calc((100vw - 16px) / 3)";
+  "(max-width: 480px) 50vw, (max-width: 768px) calc((100vw - 8px) / 2), calc((100vw - 16px) / 3)";
 
 export async function getStaticProps() {
   const images = Object.values(getImagesFromHandesport2025())
@@ -24,20 +27,6 @@ export async function getStaticProps() {
 }
 
 export default function EnhancedImageGallery({ dimensions = {} }) {
-  const [numCols, setNumCols] = useState(3);
-
-  useEffect(() => {
-    const updateNumCols = () => {
-      const width = window.innerWidth;
-      setNumCols(width <= 480 ? 1 : width <= 768 ? 2 : 3);
-    };
-
-    window.addEventListener("resize", updateNumCols);
-    updateNumCols();
-
-    return () => window.removeEventListener("resize", updateNumCols);
-  }, []);
-
   const galleryData = getImagesFromHandesport2025();
 
   return (
@@ -52,7 +41,7 @@ export default function EnhancedImageGallery({ dimensions = {} }) {
             ) : (
               <h2 style={{ fontSize: "1.5rem" }}>{category}</h2>
             )}
-            <ImageList variant="masonry" cols={numCols} gap={8}>
+            <ImageList variant="masonry" gap={8} {...galleryColumns}>
               {items.map((item, index) => (
                 <ImageListItem key={index}>
                   <Image
